@@ -2,25 +2,54 @@
 
 Custom skills for AI agents. Each skill is a self-contained, step-by-step playbook.
 
-## Install into any project
-Run inside the project folder:
+Run every install command inside the project folder you want the skill in.
+
+## Skills
+
+### [00] skill-maker
+How to write a new skill that teaches an AI agent one task: structure, errors, visual checks, testing.
 ```bash
-# everything (raw folders in ./skills/ + Claude Code skills in ./.claude/skills/)
-curl -fsSL https://raw.githubusercontent.com/max-pantom/skills/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/max-pantom/skills/main/install.sh | bash -s -- skill-maker
+```
 
-# pick skills by number or name
-curl -fsSL https://raw.githubusercontent.com/max-pantom/skills/main/install.sh | bash -s -- 02 03
+### [01] line-illustration
+Detailed technical line-art SVGs: exploded isometric diagrams, blueprint product drawings, icon sets, panels, brand sheets.
+```bash
+curl -fsSL https://raw.githubusercontent.com/max-pantom/skills/main/install.sh | bash -s -- line-illustration
+```
+
+### [02] scene-decode
+Decode any visual ref (concept art, film still, photo, game shot) for a game or sequence: what you'd miss, the feel and why, measured palette/values, rebuild recipe. Then mix in your ideas and get a build brief for a builder agent.
+```bash
 curl -fsSL https://raw.githubusercontent.com/max-pantom/skills/main/install.sh | bash -s -- scene-decode
+```
 
-# list what's available
+## Install everything
+```bash
+curl -fsSL https://raw.githubusercontent.com/max-pantom/skills/main/install.sh | bash
+```
+List what's available:
+```bash
 curl -fsSL https://raw.githubusercontent.com/max-pantom/skills/main/install.sh | bash -s -- --list
 ```
-Options: `--claude` (only `.claude/skills/<name>/SKILL.md`), `--plain` (only `skills/[NN]-name/`), `--global` (Claude Code skills in `~/.claude/skills`, for every project), `--dir <path>`, `--ref <tag>`, `--force` (overwrite).
+Install several at once by number or name: `bash -s -- 01 02`.
 
-What gets installed: the skill `.md`/`.txt` and its `assets/`. Output folders (`illustrations/`, `decodes/` ...) are examples and are not installed.
-Other agents (Codex, Cursor, etc.): point them at `skills/[NN]-name/[NN]-name.md`.
+### Options (add after `bash -s --`)
+| Option | What it does |
+|---|---|
+| `--global` | Install as Claude Code skills in `~/.claude/skills` (every project) |
+| `--claude` | Only `.claude/skills/<name>/SKILL.md` |
+| `--plain` | Only `skills/[NN]-name/` |
+| `--dir <path>` | Install into another folder |
+| `--ref <tag>` | Install a specific branch or tag |
+| `--force` | Overwrite an existing install |
 
-## Layout (every skill is a folder)
+Example: `curl -fsSL https://raw.githubusercontent.com/max-pantom/skills/main/install.sh | bash -s -- --global scene-decode`
+
+**What gets installed:** each skill's `.md`/`.txt` and its `assets/`, in two places by default: `./skills/[NN]-name/` for any agent, and `./.claude/skills/<name>/SKILL.md` so Claude Code picks it up automatically. For other agents (Codex, Cursor...), point them at `skills/[NN]-name/[NN]-name.md`. Example output folders (`illustrations/`, `decodes/`) are not installed.
+
+## Contributing a skill
+Every skill is a folder:
 ```
 [NN]-short-name/
   [NN]-short-name.md     the skill
@@ -33,10 +62,3 @@ Other agents (Codex, Cursor, etc.): point them at `skills/[NN]-name/[NN]-name.md
 - Outputs always go in that skill's product-named folder (illustrations/, reports/ ...), never a `tests/` folder.
 
 To write a new skill, read `[00]-skill-maker/[00]-skill-maker.md` first.
-
-## Index
-| # | Name | Purpose |
-|---|---|---|
-| 00 | skill-maker | How to write a skill that teaches an agent a task |
-| 01 | line-illustration | Detailed technical line-art SVGs (isometric exploded views, panels, icon sets, brand sheets) |
-| 02 | scene-decode | Decode any visual ref (concept art, film still, photo, game shot) for a game or sequence, then mix in your ideas and write a build brief for a builder agent |
