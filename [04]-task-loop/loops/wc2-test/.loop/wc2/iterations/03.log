@@ -1,0 +1,10 @@
+Item 3 (clean missing-file error) is done. I stopped after it, so tests (item 4) and the README (item 5) are still to do.
+
+I did not run `check.sh`. I ran `wc2.py` by hand:
+
+- **Missing file:** `wc2.py nope.txt` printed `wc2: nope.txt: No such file or directory` to stderr and exited 1.
+- **Sample file:** `wc2.py sample.txt` still printed `3 9 44 sample.txt`.
+
+The change in `wc2.py` wraps the file read in a `try/except` for `OSError` and `UnicodeDecodeError`. A bad file now gets a one-line stderr message instead of a traceback. The loop moves on to the remaining files and exits 1 at the end if any failed.
+
+I ticked item 3 in `PLAN.md`, added a line to `LEARNINGS.md`, and appended a row to `LOG.md`.

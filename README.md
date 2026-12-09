@@ -32,6 +32,12 @@ Loop build -> screenshot -> score against the ref -> fix the biggest gap, until 
 npx github:max-pantom/skills match-loop
 ```
 
+### [04] task-loop
+A better Ralph loop for any task: fresh agent every iteration, locked agent-proof checks decide "done" (command, visual-match via [03], or a judge agent), one plan item per iteration, stops on done / stalled / blocked / tampered / max rounds.
+```bash
+npx github:max-pantom/skills task-loop
+```
+
 ## Install everything
 ```bash
 npx github:max-pantom/skills

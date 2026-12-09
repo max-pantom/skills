@@ -9,3 +9,9 @@ __pycache__/
 [[]03[]]-match-loop/matches/*/rounds/*/side-by-side.png
 [[]03[]]-match-loop/matches/*/rounds/*/squint-side-by-side.png
 [[]03[]]-match-loop/matches/*/rounds/*/value-diff.png
+# task-loop test project virtualenv
+.venv/
+.pytest_cache/
+# task-loop runs: local absolute paths
+[[]04]-task-loop/loops/*/.loop/*/workdir
+[[]04]-task-loop/loops/*/.loop/*/iterations/*.prompt.md

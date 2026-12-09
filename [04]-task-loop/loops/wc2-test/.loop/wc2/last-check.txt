@@ -1,0 +1,5 @@
+PASS plain
+PASS json-stdin
+PASS missing-file
+PASS tests
+PASS readme

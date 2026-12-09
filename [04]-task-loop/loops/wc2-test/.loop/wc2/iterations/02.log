@@ -1,0 +1,7 @@
+Item 2 is done: `wc2.py` now reads stdin when no files are given and accepts `--json`. The check run shows 3 of 5 passing (plain, json-stdin, missing-file). Tests and readme still fail, as expected, since they are plan items 4 and 5.
+
+- **Stdin:** With no file arguments, the script reads stdin and prints `<lines> <words> <chars>`.
+- **`--json`:** Stdin input prints `{"lines": …, "words": …, "chars": …}`. With files, each JSON object also carries a `"file"` key.
+- **Missing-file:** Its check passes only because the uncaught traceback exits with status 1. Item 3 should replace that with a clean error message on stderr.
+
+I ticked item 2 in `PLAN.md`, added a note to `LEARNINGS.md` and appended a row to `LOG.md`.

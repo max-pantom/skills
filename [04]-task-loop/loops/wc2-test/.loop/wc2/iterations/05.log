@@ -1,0 +1,5 @@
+Item 5 is done: I wrote `README.md`, and all 5 checks now pass, including the README judge.
+
+The README covers usage, examples for files, stdin and `--json`, the error behaviour, and how to run the tests. I ran `wc2.py` against `sample.txt` and used the real output in the examples.
+
+I ticked item 5 in `PLAN.md`, added a line to `LEARNINGS.md`, and appended a row to `LOG.md`. That row says "pending runner check" even though the check passed when I ran it. I left it as is.

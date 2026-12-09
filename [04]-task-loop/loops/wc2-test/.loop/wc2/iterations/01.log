@@ -1,0 +1,7 @@
+I ticked PLAN item 1 and stopped there. `wc2.py` now prints `<lines> <words> <chars> <path>` for each file argument. On `sample.txt` it gives `3 9 44 sample.txt`, which matches the output of real `wc`.
+
+I ran the script directly and compared it with `wc`. I did not run `check.sh`, so the `plain` check hasn't been confirmed by the runner. Items 2–5 aren't started, so the other four checks should still fail.
+
+The script reads files with `newline=""`, so the character count matches `wc -m`. I recorded that in `LEARNINGS.md` and added a row to `LOG.md`; `LOG.md` and `LEARNINGS.md` didn't exist, so I created them.
+
+Next up is item 2: stdin input and the `--json` flag.

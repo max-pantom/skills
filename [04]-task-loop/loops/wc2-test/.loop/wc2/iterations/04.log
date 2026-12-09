@@ -1,0 +1,12 @@
+I finished PLAN item 4. I added `test_wc2.py` with 7 pytest tests, and `.venv/bin/python -m pytest -q` reports 7 passed.
+
+The tests cover:
+- the `count` function, on normal and empty input
+- the sample file
+- stdin in plain and `--json` modes
+- the `file` key in `--json` output for a file argument
+- the missing-file case: exit code 1, the path named on stderr, nothing on stdout
+
+I didn't run the full `check.sh`, so the `tests` check is only confirmed by the direct pytest run. The `readme` check will still fail until item 5 is done.
+
+I ticked item 4 in `PLAN.md`, added a line to `LEARNINGS.md` and appended a row to `LOG.md`. I stopped there, as the loop rules say.

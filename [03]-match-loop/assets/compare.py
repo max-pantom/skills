@@ -2,7 +2,7 @@
 """[03] match-loop scorer: compares a build screenshot against the reference and scores the match.
 
   python compare.py score <ref> <build> <out_dir> [--tokens tokens.json] [--ref-crop x0,y0,x1,y1]
-                          [--round N] [--log rounds/log.csv] [--note "what changed"]
+                          [--round N] [--log rounds/log.csv] [--note "what changed"] [--exit-code]
   python compare.py strip <rounds_dir> <out.png>      progress strip of every round's side-by-side
 
 Needs pillow + numpy. Errors print as: [SKILL 03 match-loop] Exxx <message> -> <what to do>
@@ -174,6 +174,7 @@ def score(a):
     if accent["checked"]: print(f"  accent       {accent['coverage_pct']}% (allowed 0.2-{accent['max_pct']}%)  {'ok' if accent['pass'] else 'FAIL'}")
     print(f"  fix next: {worst or '-'}")
     print(f"wrote: {a.out}/ side-by-side.png squint-side-by-side.png value-diff.png score.json")
+    if a.exit_code and not ok: sys.exit(2)
 
 def check_stall(log):
     rows = list(csv.DictReader(open(log)))
@@ -195,6 +196,7 @@ ap = argparse.ArgumentParser(); sp = ap.add_subparsers(dest="cmd", required=True
 s = sp.add_parser("score"); s.add_argument("ref"); s.add_argument("build"); s.add_argument("out")
 s.add_argument("--tokens"); s.add_argument("--ref-crop"); s.add_argument("--round", type=int, default=0)
 s.add_argument("--log"); s.add_argument("--note", default="")
+s.add_argument("--exit-code", action="store_true", help="exit 2 when the round does not PASS (for check scripts)")
 t = sp.add_parser("strip"); t.add_argument("rounds"); t.add_argument("out_png")
 a = ap.parse_args()
 score(a) if a.cmd == "score" else strip(a)
