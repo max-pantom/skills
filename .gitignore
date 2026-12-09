@@ -1,0 +1,5 @@
+.DS_Store
+__pycache__/
+# third-party reference images (copyrighted game art) and crops made from them stay local
+[[]02[]]-scene-decode/decodes/*/refs/
+[[]02[]]-scene-decode/decodes/*/analysis-*/
