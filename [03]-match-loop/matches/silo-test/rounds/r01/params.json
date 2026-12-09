@@ -1,0 +1,4 @@
+{"tonemap":"aces","exposure":1.0,"seaShader":false,"seaA":"#556066","seaB":"#4b6750","seaC":"#8cad61","speckle":0.0,
+ "hull":"#aaaaaa","band":"#aaaaaa","basin":"#aaaaaa","basinGlow":0,"deck":"#aaaaaa","arm":"#aaaaaa","pipe":"#aaaaaa",
+ "figure":false,"rail":false,"lamp":false,"beacon":null,"stencil":false,
+ "objPos":[0,0,0],"objScale":1,"sky":"#ffffff","ground":"#444444","ambient":1.2,"key":1.5}

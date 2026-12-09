@@ -1,0 +1,95 @@
+{
+  "round": 5,
+  "scores": {
+    "composition": 55,
+    "value": 82,
+    "palette": 77,
+    "focal": 67,
+    "detail": 52
+  },
+  "thresholds": {
+    "composition": 80,
+    "value": 85,
+    "palette": 75,
+    "focal": 80,
+    "detail": 70
+  },
+  "skipped": [],
+  "passed": {
+    "composition": false,
+    "value": false,
+    "palette": true,
+    "focal": false,
+    "detail": false,
+    "accent": true
+  },
+  "total": 67,
+  "PASS": false,
+  "fix_next": "composition",
+  "value_bands_ref": [
+    2.6,
+    54.0,
+    24.4,
+    15.6,
+    3.4
+  ],
+  "value_bands_build": [
+    1.5,
+    57.0,
+    7.8,
+    30.3,
+    3.3
+  ],
+  "palette_targets": [
+    {
+      "hex": "#384d52",
+      "role": "base",
+      "deltaE": 5.3,
+      "score": 84
+    },
+    {
+      "hex": "#424444",
+      "role": "support",
+      "deltaE": 7.7,
+      "score": 77
+    },
+    {
+      "hex": "#4b6750",
+      "role": "support",
+      "deltaE": 0.4,
+      "score": 99
+    },
+    {
+      "hex": "#e3dbd0",
+      "role": "highlight",
+      "deltaE": 7.7,
+      "score": 77
+    },
+    {
+      "hex": "#1b2e24",
+      "role": "shadow",
+      "deltaE": 14.0,
+      "score": 58
+    },
+    {
+      "hex": "#4aca40",
+      "role": "accent",
+      "deltaE": 22.6,
+      "score": 32
+    },
+    {
+      "hex": "#c0a82a",
+      "role": "accent",
+      "deltaE": 34.2,
+      "score": 0
+    }
+  ],
+  "accent": {
+    "checked": true,
+    "coverage_pct": 1.1,
+    "max_pct": 10.0,
+    "pass": true
+  },
+  "focal_offset": 0.133,
+  "note": "object yaw -1.1, moved left: deck toward camera-right (composition)"
+}

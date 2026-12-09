@@ -1,0 +1,95 @@
+{
+  "round": 4,
+  "scores": {
+    "composition": 50,
+    "value": 80,
+    "palette": 78,
+    "focal": 83,
+    "detail": 46
+  },
+  "thresholds": {
+    "composition": 80,
+    "value": 85,
+    "palette": 75,
+    "focal": 80,
+    "detail": 70
+  },
+  "skipped": [],
+  "passed": {
+    "composition": false,
+    "value": false,
+    "palette": true,
+    "focal": true,
+    "detail": false,
+    "accent": true
+  },
+  "total": 67,
+  "PASS": false,
+  "fix_next": "composition",
+  "value_bands_ref": [
+    2.6,
+    54.0,
+    24.4,
+    15.6,
+    3.4
+  ],
+  "value_bands_build": [
+    1.1,
+    63.6,
+    6.1,
+    26.5,
+    2.7
+  ],
+  "palette_targets": [
+    {
+      "hex": "#384d52",
+      "role": "base",
+      "deltaE": 4.8,
+      "score": 86
+    },
+    {
+      "hex": "#424444",
+      "role": "support",
+      "deltaE": 7.8,
+      "score": 77
+    },
+    {
+      "hex": "#4b6750",
+      "role": "support",
+      "deltaE": 0.6,
+      "score": 98
+    },
+    {
+      "hex": "#e3dbd0",
+      "role": "highlight",
+      "deltaE": 10.9,
+      "score": 67
+    },
+    {
+      "hex": "#1b2e24",
+      "role": "shadow",
+      "deltaE": 13.0,
+      "score": 61
+    },
+    {
+      "hex": "#4aca40",
+      "role": "accent",
+      "deltaE": 21.5,
+      "score": 35
+    },
+    {
+      "hex": "#c0a82a",
+      "role": "accent",
+      "deltaE": 32.6,
+      "score": 2
+    }
+  ],
+  "accent": {
+    "checked": true,
+    "coverage_pct": 0.9,
+    "max_pct": 10.0,
+    "pass": true
+  },
+  "focal_offset": 0.068,
+  "note": "materials to token hex (hull #e3dbd0, basin #4aca40 glow .5, arm, pipes, deck)"
+}

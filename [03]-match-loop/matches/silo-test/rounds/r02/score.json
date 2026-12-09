@@ -1,0 +1,95 @@
+{
+  "round": 2,
+  "scores": {
+    "composition": 52,
+    "value": 78,
+    "palette": 77,
+    "focal": 90,
+    "detail": 43
+  },
+  "thresholds": {
+    "composition": 80,
+    "value": 85,
+    "palette": 75,
+    "focal": 80,
+    "detail": 70
+  },
+  "skipped": [],
+  "passed": {
+    "composition": false,
+    "value": false,
+    "palette": true,
+    "focal": true,
+    "detail": false,
+    "accent": false
+  },
+  "total": 68,
+  "PASS": false,
+  "fix_next": "composition",
+  "value_bands_ref": [
+    2.6,
+    54.0,
+    24.4,
+    15.6,
+    3.4
+  ],
+  "value_bands_build": [
+    0.6,
+    76.3,
+    9.1,
+    14.1,
+    0.0
+  ],
+  "palette_targets": [
+    {
+      "hex": "#384d52",
+      "role": "base",
+      "deltaE": 4.7,
+      "score": 86
+    },
+    {
+      "hex": "#424444",
+      "role": "support",
+      "deltaE": 5.0,
+      "score": 85
+    },
+    {
+      "hex": "#4b6750",
+      "role": "support",
+      "deltaE": 0.1,
+      "score": 100
+    },
+    {
+      "hex": "#e3dbd0",
+      "role": "highlight",
+      "deltaE": 20.4,
+      "score": 39
+    },
+    {
+      "hex": "#1b2e24",
+      "role": "shadow",
+      "deltaE": 11.6,
+      "score": 65
+    },
+    {
+      "hex": "#4aca40",
+      "role": "accent",
+      "deltaE": 72.1,
+      "score": 0
+    },
+    {
+      "hex": "#c0a82a",
+      "role": "accent",
+      "deltaE": 59.1,
+      "score": 0
+    }
+  ],
+  "accent": {
+    "checked": true,
+    "coverage_pct": 0.0,
+    "max_pct": 10.0,
+    "pass": false
+  },
+  "focal_offset": 0.042,
+  "note": "camera calibrated (closer, lower pitch)"
+}

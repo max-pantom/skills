@@ -3,3 +3,9 @@ __pycache__/
 # third-party reference images (copyrighted game art) and crops made from them stay local
 [[]02[]]-scene-decode/decodes/*/refs/
 [[]02[]]-scene-decode/decodes/*/analysis-*/
+# match-loop images that contain the copyrighted ref (builds and scores are fine)
+[[]03[]]-match-loop/matches/*/target.png
+[[]03[]]-match-loop/matches/*/progress.png
+[[]03[]]-match-loop/matches/*/rounds/*/side-by-side.png
+[[]03[]]-match-loop/matches/*/rounds/*/squint-side-by-side.png
+[[]03[]]-match-loop/matches/*/rounds/*/value-diff.png

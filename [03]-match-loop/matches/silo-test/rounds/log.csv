@@ -1,0 +1,8 @@
+round,total,composition,value,palette,focal,detail,accent,PASS,fix_next,note
+0,62,57,70,68,83,30,False,False,composition,baseline grey blockout
+1,61,59,87,69,47,43,False,False,composition,"camera calibrated (closer, lower pitch)"
+2,68,52,78,77,90,43,False,False,composition,"posterized sea (sRGB fix, larger green masses)"
+3,68,53,80,75,88,44,False,False,composition,"sea masses: light fields top-right + bottom-left, dark band through the middle (composition)"
+4,67,50,80,78,83,46,True,False,composition,"materials to token hex (hull #e3dbd0, basin #4aca40 glow .5, arm, pipes, deck)"
+5,67,55,82,77,67,52,True,False,composition,"object yaw -1.1, moved left: deck toward camera-right (composition)"
+6,63,47,76,77,68,49,True,False,composition,"stronger, lighter sea masses top-right/bottom-left (composition + value band 3-4) [REVERTED: E09]"

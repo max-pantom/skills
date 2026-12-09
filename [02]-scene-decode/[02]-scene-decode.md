@@ -240,5 +240,5 @@ Part 2:
 Brief: decodes/<slug>/brief-<idea>/brief.md (+ tokens.json)
 Ref kept: <the 80%>   User touches: U1..Un -> <action each>
 Conflicts: <resolved / pending>   IP replaced: <list>
-Hand to builder: "Follow brief.md exactly; report with its Report back format."
+Hand to builder: "Follow brief.md exactly; report with its Report back format." To iterate until it matches: [03] match-loop.
 ```

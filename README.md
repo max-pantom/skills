@@ -26,6 +26,12 @@ Decode any visual ref (concept art, film still, photo, game shot) for a game or 
 npx github:max-pantom/skills scene-decode
 ```
 
+### [03] match-loop
+Loop build -> screenshot -> score against the ref -> fix the biggest gap, until the build matches the ref's look AND every one of your ideas is visibly in it. Measured scorecard (composition, value, palette, focal, detail, accent) plus a visual checklist. Stops on pass, stall, or round limit, and never fakes a match.
+```bash
+npx github:max-pantom/skills match-loop
+```
+
 ## Install everything
 ```bash
 npx github:max-pantom/skills

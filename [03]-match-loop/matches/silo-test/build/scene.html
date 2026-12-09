@@ -1,0 +1,63 @@
+<!doctype html><html><body style="margin:0;overflow:hidden;background:#000">
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const P = window.PARAMS;
+const W = innerWidth, H = innerHeight;
+const r = new THREE.WebGLRenderer({antialias:true, preserveDrawingBuffer:true});
+r.setSize(W,H); r.toneMapping = P.tonemap==='neutral'?THREE.NeutralToneMapping:THREE.ACESFilmicToneMapping; r.toneMappingExposure=P.exposure;
+r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(r.domElement);
+const s = new THREE.Scene(); s.background = new THREE.Color(P.seaA);
+const cam = new THREE.PerspectiveCamera(P.cam.fov, W/H, 0.1, 500);
+cam.position.set(...P.cam.pos); cam.lookAt(...P.cam.look);
+const mat = (c, o={}) => new THREE.MeshStandardMaterial({color:c, roughness:o.r??0.6, metalness:o.m??0, emissive:o.e?new THREE.Color(o.e):new THREE.Color(0), emissiveIntensity:o.ei??0});
+// sea
+let seaMat;
+if (P.seaShader) {
+  seaMat = new THREE.ShaderMaterial({uniforms:{a:{value:new THREE.Color(P.seaA)},b:{value:new THREE.Color(P.seaB)},c:{value:new THREE.Color(P.seaC)},sp:{value:P.speckle},md:{value:new THREE.Vector2(...(P.massDir||[1,0])).normalize()},mk:{value:P.massK||0}},
+  vertexShader:`varying vec2 vU; void main(){vU=(modelMatrix*vec4(position,1.)).xz; gl_Position=projectionMatrix*viewMatrix*modelMatrix*vec4(position,1.);}`,
+  fragmentShader:`varying vec2 vU; uniform vec3 a,b,c; uniform float sp; uniform vec2 md; uniform float mk;
+  float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+  float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+  void main(){vec2 p=vU*.035; float v=n(p)*.5+n(p*2.3)*.3+n(p*5.1)*.2; v += mk*(smoothstep(8.,30.,abs(dot(vU-vec2(3.,2.),md)))-.5); v=floor(v*5.)/5.;
+   vec3 col = v<.38?a: v<.5?mix(a,b,.5): v<.62?b:c;
+   vec2 cell=floor(vU*1.3); if(h(cell)>1.-sp) col=mix(col, vec3(h(cell+1.),h(cell+2.)*.6+.3,h(cell+3.)), .8);
+   gl_FragColor=vec4(col,1.);
+   #include <colorspace_fragment>
+  }`});
+} else seaMat = mat(P.seaA,{r:1});
+const sea = new THREE.Mesh(new THREE.PlaneGeometry(400,400), seaMat); sea.rotation.x=-Math.PI/2; sea.receiveShadow=true; s.add(sea);
+// platform (original design from decode principles)
+const g = new THREE.Group(); s.add(g);
+const add = (geo, m, x=0,y=0,z=0) => { const o=new THREE.Mesh(geo,m); o.position.set(x,y,z); o.castShadow=o.receiveShadow=true; g.add(o); return o; };
+const hull = mat(P.hull,{r:.6});
+add(new THREE.CylinderGeometry(10,10.4,2.2,64,1,true), hull, 0,1.1,0);
+const rim = add(new THREE.TorusGeometry(10,1.1,24,96), hull, 0,2.2,0); rim.rotation.x=Math.PI/2;
+const band = add(new THREE.TorusGeometry(8.6,0.35,12,96), mat(P.band,{r:.7}), 0,2.4,0); band.rotation.x=Math.PI/2;
+add(new THREE.CylinderGeometry(8.3,8.3,0.2,64), mat(P.basin,{r:1,e:P.basin,ei:P.basinGlow}), 0,1.6,0);
+add(new THREE.BoxGeometry(7,2.4,6), hull, 9,1.2,4);
+add(new THREE.BoxGeometry(6.6,0.2,5.6), mat(P.deck,{r:.8}), 9,2.45,4);
+const tw = add(new THREE.CylinderGeometry(1.6,1.6,7,48), hull, -2,5,-2.5); add(new THREE.SphereGeometry(1.6,48,24,0,Math.PI*2,0,Math.PI/2), hull, -2,8.5,-2.5);
+const arm = add(new THREE.BoxGeometry(0.7,0.7,7), mat(P.arm,{r:.5,m:.3}), 0,2.6,0.5); arm.rotation.y=0.7; arm.rotation.x=0.15;
+const pipe = add(new THREE.TorusGeometry(6,0.35,12,64,Math.PI*0.9), mat(P.pipe,{r:.4,m:.3}), 0,4,0); pipe.rotation.x=Math.PI/2; pipe.rotation.z=-0.3;
+if (P.figure) { add(new THREE.CapsuleGeometry(0.3,1.2,4,8), mat('#111111'), 11,3.4,2.5); }
+if (P.rail) for (let i=0;i<7;i++) add(new THREE.CylinderGeometry(0.05,0.05,1.1,6), mat('#cccccc'), 6+i,3.1,6.8);
+if (P.lamp) add(new THREE.SphereGeometry(0.3,16,8), mat('#ff4060',{e:'#ff4060',ei:2}), 12.3,2.6,6.9);
+if (P.beacon) add(new THREE.CylinderGeometry(0.5,0.5,0.8,16), mat(P.beacon,{e:P.beacon,ei:3}), -2,10.3,-2.5);
+if (P.stencil) {
+  const c=document.createElement('canvas'); c.width=1024;c.height=256; const x=c.getContext('2d');
+  x.fillStyle=P.hull; x.fillRect(0,0,1024,256); x.fillStyle='#111'; x.font='bold 170px monospace'; x.fillText('SILO-04',40,190);
+  const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace;
+  const d=add(new THREE.CylinderGeometry(10.42,10.82,1.4,64,1,true,Math.PI*0.05,Math.PI*0.45), new THREE.MeshStandardMaterial({map:t,roughness:.6}), 0,1.0,0);
+  const c2=document.createElement('canvas'); c2.width=256;c2.height=256; const y=c2.getContext('2d'); y.fillStyle=P.hull;y.fillRect(0,0,256,256); y.fillStyle='#111'; y.font='bold 150px monospace'; y.fillText('S4',20,190);
+  const t2=new THREE.CanvasTexture(c2); t2.colorSpace=THREE.SRGBColorSpace;
+  add(new THREE.CylinderGeometry(1.62,1.62,2.4,48,1,true,-0.4,1.6), new THREE.MeshStandardMaterial({map:t2,roughness:.6}), -2,6.2,-2.5);
+}
+g.position.set(...P.objPos); g.scale.setScalar(P.objScale); g.rotation.y = P.objYaw||0;
+// light: overcast
+s.add(new THREE.HemisphereLight(P.sky, P.ground, P.ambient));
+const k = new THREE.DirectionalLight('#ffffff', P.key); k.position.set(-30,50,20); k.castShadow=true; k.shadow.mapSize.set(2048,2048);
+Object.assign(k.shadow.camera,{left:-30,right:30,top:30,bottom:-30}); k.shadow.radius=6; s.add(k);
+r.render(s,cam); window.DONE=true;
+</script></body></html>
