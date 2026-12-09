@@ -1,0 +1,13 @@
+{
+  "name": "skills",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Custom skills for AI agents. Install from GitHub: npx github:max-pantom/skills",
+  "bin": {
+    "skills": "bin/install.js"
+  },
+  "engines": {
+    "node": ">=16.7"
+  },
+  "repository": "github:max-pantom/skills"
+}
