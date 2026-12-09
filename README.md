@@ -39,5 +39,5 @@ To write a new skill, read `[00]-skill-maker/[00]-skill-maker.md` first.
 |---|---|---|
 | 00 | skill-maker | How to write a skill that teaches an agent a task |
 | 01 | line-illustration | Detailed technical line-art SVGs (isometric exploded views, panels, icon sets, brand sheets) |
-| 02 | scene-decode | Decode a game scene/concept art: what you'd miss, the feel and why, measured palette/value, rebuild recipe, style.json |
+| 02 | scene-decode | Decode any visual ref (concept art, film still, photo, game shot) for use in a game or sequence: what you'd miss, the feel and why, measured palette/value, rebuild recipe, style.json |
 | 03 | style-fusion | Merge a [02] decode with your ideas into a self-contained build brief for a builder agent (no IP copying) |

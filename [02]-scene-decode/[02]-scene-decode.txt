@@ -1,26 +1,27 @@
-# [02] Scene Decode (games)
+# [02] Scene Decode
 
-> Take a game screenshot, concept art, or key art and break it down into what it is, what people miss, why it feels the way it does, and a step-by-step recipe to rebuild the style. The output is a decode file plus a `style.json` that a builder agent (or skill [03] style-fusion) can follow.
+> Decode any visual reference meant to feed a game: concept art, key art, film stills, photos, illustrations, architecture, game screenshots. Say what's in it, what people miss, why it feels the way it does, and how to rebuild it as a game asset, level, or sequence. Outputs decode.md plus style.json for a builder agent or [03] style-fusion.
 
 Everything you claim must be tied to evidence in the image. A decode full of adjectives like "moody, cinematic, detailed" is worthless. "Value is 54% in the 2nd darkest band, one acid green accent at ~1.4% coverage, everything else desaturated" is a decode.
 
 ## When to use
 - "Decode / break down / analyze this scene / screenshot / concept art"
 - "What makes this look/feel like X?", "What am I missing in this ref?", "How do I get this style?"
-- The user gives game references before building a game, level, prop, or UI in that style.
+- The user gives references (any medium) before building a game, level, prop, cinematic/sequence, or UI in that style.
+- The ref does NOT need to be from a game. Concept art, a movie frame, a photo of a building, or a poster are all valid inputs. The job is to translate it into something buildable in a game.
 
 ## Do NOT use when
-- The image is not a game, render, or game concept (photos, posters, websites). Use a general decode skill when one exists.
+- The goal is not visual (e.g. a website's UX flow or copywriting). Use a UI or UX skill instead.
 - The user wants the game built now. Decode first, then hand off with [03] style-fusion.
-- The user wants an exact copy of a specific game's characters, logos, levels, or names. Decode the *principles* only (see Rules).
+- The user wants an exact copy of a specific game's, film's, or artist's characters, logos, levels, or names. Decode the *principles* only (see Rules).
 
 ## Inputs you need
 | Input | How to get it | Required |
 |---|---|---|
 | 1-6 reference images | User attachments or paths. Copy them into `decodes/<slug>/refs/` | yes |
-| What the user is making (genre, camera, platform) | Ask ONE question if unknown. It changes what matters | strongly recommended |
+| What the user is making and where the ref will be used (level, prop, cinematic/sequence, menu, key art) | Ask ONE question if unknown. It changes what matters | strongly recommended |
 | Target engine (Unity / Unreal / Godot / Three.js / Blender) | User. Default: engine-agnostic recipe plus Unity and Unreal notes | no |
-| Source game or artist name | User, or read it from watermarks/logos in the image | no (verify it) |
+| Source (game, film, artist, studio) | User, or read it from watermarks/logos in the image | no (verify it) |
 
 ## Output (all inside this skill folder)
 ```
@@ -38,10 +39,12 @@ Everything you claim must be tied to evidence in the image. A decode full of adj
 For each image, write one line: `ref-N | WxH | type | source (evidence)`.
 Get the size with `sips -g pixelWidth -g pixelHeight <file>` (macOS) or the helper output.
 **Type** decides what is achievable. Pick one:
-- `in-game` (real-time: HUD, aliasing, LOD pop, screen-space effects visible)
 - `concept-paint` (painted: brush texture, loose edges, impossible lighting)
 - `concept-render` (offline 3D render: perfect AO, no HUD, studio framing)
-- `key-art`, `board` (several panels/turnarounds on one sheet), `ui`
+- `key-art`, `board` (several panels/turnarounds on one sheet), `illustration`
+- `film-still` / `photo` (real optics: lens blur, grain, real light; physically "true")
+- `in-game` (real-time: HUD, aliasing, LOD pop, screen-space effects visible)
+- `ui`, `graphic` (posters, typography, packaging; decode it as a graphic and motif system)
 A `board` needs a `--crop` per panel in step 3. Ortho and turnaround panels are gold for shape: decode them separately.
 
 ### 2. Verify the source (do not skip)
@@ -65,8 +68,8 @@ Open these with your image viewer/Read tool, in this order, and take notes:
 5. `edges.png`: where the detail is dense and where the surfaces are calm. Note the ratio.
 If you cannot view images, print E06 and stop. Never decode from numbers alone.
 
-### 5. Decode the layers (fixed order, every layer)
-For each layer write 2-6 bullets, and tag **each** bullet `[seen]`, `[measured]` (from report.json), or `[inferred]`.
+### 5. Decode the layers (fixed order A-M, every layer)
+For each layer write 2-6 bullets (M may be 1-3 if the user only wants the look), and tag **each** bullet `[seen]`, `[measured]` (from report.json), or `[inferred]`.
 | # | Layer | Must answer with specifics |
 |---|---|---|
 | A | First read (1 sec) | Focal point, silhouette, what the eye hits 1st/2nd/3rd |
@@ -80,6 +83,7 @@ For each layer write 2-6 bullets, and tag **each** bullet `[seen]`, `[measured]`
 | I | Scale cues | Humans, railings (~1.1 m), doors (~2 m), vehicles. Estimate object size in meters |
 | J | Render technique | PBR vs stylized/toon, outlines, flat shading, post (bloom, grain, CA, dithering, posterize, LUT) |
 | K | Function and story | What the object does, how it is used, what the world implies |
+| M | Game translation | How this becomes playable or watchable: as a level (spaces, paths, landmarks), prop, set piece, cinematic shot (camera move, duration, beats), or menu/key art. What must be cheated for real time |
 | L | Feel | 3-5 feel words, **each with the mechanism that causes it** ("clinical: 70% near-white + one toxic accent") |
 
 ### 6. "What you might miss" list (the core value, mandatory, at least 8 items)
@@ -105,7 +109,7 @@ Transferable ideas for the user's project, phrased as moves rather than copies: 
 # Decode: <slug>
 Refs: ref-N | WxH | type | source   (one line each, mismatches flagged)
 ## TL;DR (3 lines: what it is, why it works, the 80% list)
-## A-L layers (tagged bullets)
+## A-M layers (tagged bullets)
 ## What you might miss (>=8)
 ## Replication recipe
 ## Idea hooks
@@ -127,7 +131,7 @@ Validate with `python3 -m json.tool style.json > /dev/null` (no output means val
 ## Acceptance checklist
 - [ ] Every image is classified with type and verified source; mismatches are stated.
 - [ ] Helper ran per image/panel; you opened squint, value-5, palette, and **all** grid cells.
-- [ ] Layers A-L are filled, each bullet tagged [seen]/[measured]/[inferred].
+- [ ] Layers A-M are filled, each bullet tagged [seen]/[measured]/[inferred].
 - [ ] At least 8 "might miss" items, each with a grid cell.
 - [ ] Recipe starts with the 80% list; every step has a number/value.
 - [ ] `style.json` is valid JSON and `do_not_copy` lists the IP-specific elements.
@@ -136,7 +140,7 @@ Validate with `python3 -m json.tool style.json > /dev/null` (no output means val
 ## Rules
 - Decode principles, never clone IP. Logos, names, characters, and exact designs go in `do_not_copy`.
 - No unmeasured adjectives. Every feel word needs a mechanism.
-- Concept art is not in-game. Say what would need stylization or cheats to hit in real time.
+- The ref does not need to be from a game. Whatever the medium, layer M must say what would need stylizing or cheating to work in real time (painted light, film lens effects, photo-real scale).
 - Low resolution (helper prints E04): small details are `[inferred]`.
 - Never merge refs from different sources into one style without saying so.
 

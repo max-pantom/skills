@@ -69,6 +69,11 @@ Refs:
 - *Designed, branded*: oversized stencil IDs and a hazard-stripe system, like corporate infrastructure.
 - *Digital and uncanny*: the environment is rendered as posterized noise, not nature.
 
+**M. Game translation**
+- [inferred] *Level*: the ring is a natural arena. The deck is a spawn/extract point, the basin is the hazard/objective zone, and the tower is a landmark visible from far away.
+- [inferred] *Sequence*: a 6-8 s establishing shot. Start top-down on the posterized sea (the abstract read), pull back and tilt to the 35° hero angle, and the stencil `ID` resolves last as the "title card".
+- [inferred] *Real-time cheats*: the sea is a cheap unlit posterized shader instead of water simulation; the soft overcast AO needs baked lightmaps or GTAO; the stencils are decals, not geometry.
+
 ## Ref-1 What you might miss
 - [B2 hero] The yellow arm is the *only* diagonal shape in a radial design. It creates motion and is the true focal hinge, so use diagonals sparingly to point at objectives.
 - [B3 hero] A pink-red indicator lamp at the deck corner. It is a tiny warm complement to the green and prevents the image from feeling monochrome.
